@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCN Lab Slips – Answer Book</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f4f6fa; color: #1a1a2e; line-height: 1.7; }
+
+  header { background: #1a1a2e; color: #fff; padding: 2rem; text-align: center; }
+  header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
+  header p { color: #aab4d0; font-size: 0.95rem; margin-top: 0.3rem; }
+
+  .search-bar { max-width: 700px; margin: 1.5rem auto; padding: 0 1rem; }
+  .search-bar input {
+    width: 100%; padding: 0.75rem 1.2rem; border: 1.5px solid #c0c8dc;
+    border-radius: 30px; font-size: 1rem; outline: none; background: #fff;
+    transition: border 0.2s;
+  }
+  .search-bar input:focus { border-color: #4a6cf7; }
+
+  .toc { max-width: 1100px; margin: 0 auto 2rem; padding: 0 1rem; }
+  .toc-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc-btn {
+    background: #fff; border: 1.5px solid #c0c8dc; border-radius: 20px;
+    padding: 4px 14px; font-size: 0.82rem; cursor: pointer; color: #2d3561;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .toc-btn:hover { background: #4a6cf7; color: #fff; border-color: #4a6cf7; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem 4rem; }
+
+  .slip-card {
+    background: #fff; border-radius: 14px; border: 1.5px solid #e0e4f0;
+    margin-bottom: 2rem; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(74,108,247,0.06);
+  }
+  .slip-header {
+    background: linear-gradient(90deg, #1a1a2e 0%, #2d3561 100%);
+    color: #fff; padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .slip-header h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.5px; }
+  .slip-badge {
+    background: rgba(255,255,255,0.15); border-radius: 20px;
+    padding: 3px 12px; font-size: 0.75rem;
+  }
+
+  .task-block { padding: 1.2rem 1.5rem; border-bottom: 1px solid #eef0f7; }
+  .task-block:last-child { border-bottom: none; }
+  .task-title {
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: #4a6cf7; margin-bottom: 0.6rem;
+  }
+  .task-block h3 { font-size: 1rem; font-weight: 600; color: #1a1a2e; margin-bottom: 0.7rem; }
+
+  .steps-list { padding-left: 1.2rem; }
+  .steps-list li { margin-bottom: 0.3rem; font-size: 0.93rem; color: #3a3f5c; }
+
+  .result-box {
+    background: #eefaf2; border-left: 4px solid #2ecc71;
+    border-radius: 0 8px 8px 0; padding: 0.5rem 1rem;
+    font-size: 0.88rem; color: #1a6b3c; margin-top: 0.7rem;
+    font-weight: 500;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 0.5rem; }
+  th { background: #f0f3ff; color: #2d3561; font-weight: 600; padding: 8px 10px; text-align: left; border: 1px solid #dde2f0; }
+  td { padding: 7px 10px; border: 1px solid #dde2f0; color: #3a3f5c; }
+  tr:nth-child(even) td { background: #f9fafe; }
+
+  .def-block { margin-bottom: 0.6rem; }
+  .def-block strong { color: #2d3561; display: inline-block; min-width: 140px; }
+
+  .component-card {
+    background: #f7f9ff; border-radius: 8px; padding: 0.7rem 1rem;
+    margin-bottom: 0.5rem; border-left: 3px solid #4a6cf7;
+  }
+  .component-card .name { font-weight: 600; color: #2d3561; font-size: 0.95rem; }
+  .component-card .desc { font-size: 0.88rem; color: #555e85; margin-top: 2px; }
+
+  .tag { display: inline-block; background: #eef1ff; color: #4a6cf7; border-radius: 12px;
+    padding: 2px 10px; font-size: 0.78rem; margin: 2px; }
+
+  .hidden { display: none; }
+  .highlight { background: #fff3a3; border-radius: 3px; }
+
+  .code-box {
+    background: #1a1a2e; color: #a8d8f0; font-family: monospace; font-size: 0.85rem;
+    padding: 0.8rem 1rem; border-radius: 8px; margin-top: 0.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .slip-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .toc-grid { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DCN Lab Slips — Answer Book</h1>
+  <p>Data Communication &amp; Networks | All 21 Slips | Organized &amp; Searchable</p>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search by slip number, topic, or keyword..." oninput="searchSlips()" />
+</div>
+
+<div class="toc">
+  <div class="toc-grid" id="tocGrid"></div>
+</div>
+
+<div class="container" id="mainContainer"></div>
+
+<script>
+const slips = [
+{
+  id: 1,
+  tasks: [
+    {
+      type: "MATLAB Practical",
+      title: "Amplitude Shift Keying (ASK) using MATLAB",
+      content: `
+        <ol class="steps-list">
+          <li>Start the computer and open MATLAB.</li>
+          <li>Click <strong>New Script</strong> to create a new program file.</li>
+          <li>Write the ASK modulation program in the script editor.</li>
+          <li>Save the file with <code>.m</code> extension.</li>
+          <li>Click <strong>Run</strong> to execute the program.</li>
+          <li>MATLAB generates the waveform.</li>
+          <li>Observe the message signal, carrier signal, and ASK signal in the output graph.</li>
+          <li>Verify that the amplitude of carrier varies according to the message signal.</li>
+        </ol>
+        <div class="result-box">✔ ASK modulation signal is successfully generated.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Computer Network — Definition and Types",
+      content: `
+        <p style="margin-bottom:0.7rem">A <strong>computer network</strong> is a collection of interconnected computers and devices that communicate with each other to share data, resources, and services through communication links.</p>
+        <div class="component-card"><div class="name">LAN – Local Area Network</div><div class="desc">Connects computers within a small area (room, office, building). High speed, easy to maintain.</div></div>
+        <div class="component-card"><div class="name">MAN – Metropolitan Area Network</div><div class="desc">Connects multiple LANs within a city or metropolitan area. Covers larger region than LAN.</div></div>
+        <div class="component-card"><div class="name">WAN – Wide Area Network</div><div class="desc">Covers countries or continents. Connects LANs and MANs via telecom lines. Internet is the best example.</div></div>
+      `
+    }
+  ]
+},
+{
+  id: 2,
+  tasks: [
+    {
+      type: "MATLAB Practical",
+      title: "Frequency Shift Keying (FSK) using MATLAB",
+      content: `
+        <ol class="steps-list">
+          <li>Start the computer and open MATLAB.</li>
+          <li>Create a new script file.</li>
+          <li>Write the MATLAB program to generate FSK signal.</li>
+          <li>Save the file with <code>.m</code> extension.</li>
+          <li>Click <strong>Run</strong> to execute the program.</li>
+          <li>Observe the generated FSK waveform.</li>
+          <li>Verify that frequency of carrier changes according to input data.</li>
+        </ol>
+        <div class="result-box">✔ FSK modulation signal is successfully generated.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Difference Between IPv4 and IPv6",
+      content: `
+        <table>
+          <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+          <tr><td>Full Form</td><td>Internet Protocol Version 4</td><td>Internet Protocol Version 6</td></tr>
+          <tr><td>Address Length</td><td>32-bit</td><td>128-bit</td></tr>
+          <tr><td>Address Format</td><td>Decimal separated by dots</td><td>Hexadecimal separated by colons</td></tr>
+          <tr><td>Example</td><td>192.168.1.1</td><td>2001:0db8:85a3::8a2e</td></tr>
+          <tr><td>Address Space</td><td>~4.3 billion addresses</td><td>Very large number of addresses</td></tr>
+          <tr><td>Security</td><td>Limited security</td><td>Better built-in security (IPSec)</td></tr>
+        </table>
+      `
+    }
+  ]
+},
+{
+  id: 3,
+  tasks: [
+    {
+      type: "MATLAB Practical",
+      title: "Phase Shift Keying (PSK) using MATLAB",
+      content: `
+        <ol class="steps-list">
+          <li>Start the computer and open MATLAB.</li>
+          <li>Create a new script file.</li>
+          <li>Write MATLAB program for PSK modulation.</li>
+          <li>Save the file with <code>.m</code> extension.</li>
+          <li>Run the program.</li>
+          <li>Observe the output waveform.</li>
+          <li>Verify that phase of carrier signal changes according to binary data.</li>
+        </ol>
+        <div class="result-box">✔ PSK modulation signal is successfully generated.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Characteristics of Data Communication",
+      content: `
+        <div class="component-card"><div class="name">1. Delivery</div><div class="desc">Data must be delivered to the correct destination device.</div></div>
+        <div class="component-card"><div class="name">2. Accuracy</div><div class="desc">Data must be delivered without errors. Noise and interference should not affect transmission.</div></div>
+        <div class="component-card"><div class="name">3. Timeliness</div><div class="desc">Data must be delivered within the required time. Real-time applications like video conferencing require timely delivery.</div></div>
+        <div class="component-card"><div class="name">4. Jitter</div><div class="desc">Variation in packet arrival time. Excessive jitter may affect audio and video quality.</div></div>
+      `
+    }
+  ]
+},
+{
+  id: 4,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Create and Test Straight Network Cable using Crimping Tool",
+      content: `
+        <ol class="steps-list">
+          <li>Take a UTP cable and cut the required length.</li>
+          <li>Remove about 2 cm of outer insulation from both ends.</li>
+          <li>Arrange wires according to <strong>T568B</strong> color sequence on both ends.</li>
+          <li>Color sequence: White-Orange, Orange, White-Green, Blue, White-Blue, Green, White-Brown, Brown</li>
+          <li>Straighten and cut wires evenly, insert into RJ-45 connector.</li>
+          <li>Place connector in crimping tool and press firmly.</li>
+          <li>Repeat same color sequence on the other end.</li>
+          <li>Insert both ends into LAN tester, turn on and check LED sequence.</li>
+        </ol>
+        <div class="result-box">✔ Straight network cable is successfully created and tested.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Difference Between 3G and 4G",
+      content: `
+        <table>
+          <tr><th>Feature</th><th>3G</th><th>4G</th></tr>
+          <tr><td>Generation</td><td>Third</td><td>Fourth</td></tr>
+          <tr><td>Data Speed</td><td>Up to 2 Mbps</td><td>Up to 100 Mbps</td></tr>
+          <tr><td>Technology</td><td>WCDMA, CDMA2000</td><td>LTE</td></tr>
+          <tr><td>Network Type</td><td>Circuit + Packet switching</td><td>Packet switching only</td></tr>
+          <tr><td>Services</td><td>Video calling, mobile internet</td><td>HD video streaming, online gaming</td></tr>
+        </table>
+      `
+    }
+  ]
+},
+{
+  id: 5,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Create Cross Network Cable using Crimping Tool",
+      content: `
+        <ol class="steps-list">
+          <li>Cut required length of UTP cable.</li>
+          <li>Strip outer insulation from both ends.</li>
+          <li>Arrange wires at one end using <strong>T568A</strong> standard.</li>
+          <li>Insert wires into RJ-45 connector and crimp.</li>
+          <li>Arrange wires at other end using <strong>T568B</strong> standard.</li>
+          <li>Insert into second RJ-45 connector and crimp.</li>
+          <li>Insert cable into LAN tester and turn on to verify.</li>
+        </ol>
+        <div class="result-box">✔ Cross network cable is successfully created and tested.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "IEEE 802.11 Architecture",
+      content: `
+        <p style="margin-bottom:0.7rem">IEEE 802.11 is a standard by IEEE for Wireless Local Area Networks (WLAN).</p>
+        <div class="component-card"><div class="name">Station (STA)</div><div class="desc">Wireless device (laptop/smartphone) that connects to a wireless network.</div></div>
+        <div class="component-card"><div class="name">Access Point (AP)</div><div class="desc">Connects wireless devices to a wired network and manages communication.</div></div>
+        <div class="component-card"><div class="name">Basic Service Set (BSS)</div><div class="desc">Consists of one Access Point and multiple wireless stations.</div></div>
+        <div class="component-card"><div class="name">Extended Service Set (ESS)</div><div class="desc">Multiple BSS networks connected together form an ESS.</div></div>
+        <p style="margin-top:0.8rem; font-size:0.88rem; color:#555">Modes: <span class="tag">Ad-hoc (IBSS)</span><span class="tag">Infrastructure (BSS)</span><span class="tag">Extended (ESS)</span></p>
+      `
+    }
+  ]
+},
+{
+  id: 6,
+  tasks: [
+    {
+      type: "Simulation Practical",
+      title: "Generate Time Division Multiplexing (TDM) Signal",
+      content: `
+        <ol class="steps-list">
+          <li>Open MATLAB or simulation software.</li>
+          <li>Create a new simulation model.</li>
+          <li>Add multiple signal generators and a multiplexer block.</li>
+          <li>Connect signal generators to the multiplexer.</li>
+          <li>Connect multiplexer output to a scope block.</li>
+          <li>Run the simulation and observe the multiplexed signal waveform.</li>
+        </ol>
+        <div class="result-box">✔ TDM signal is successfully generated.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Structure of Fiber Optic Cable",
+      content: `
+        <div class="component-card"><div class="name">Core</div><div class="desc">Central part where light signals travel.</div></div>
+        <div class="component-card"><div class="name">Cladding</div><div class="desc">Layer surrounding the core which reflects light back into the core (Total Internal Reflection).</div></div>
+        <div class="component-card"><div class="name">Buffer Coating</div><div class="desc">Protective layer that prevents damage to the fiber.</div></div>
+        <div class="component-card"><div class="name">Outer Jacket</div><div class="desc">External protective covering of the cable.</div></div>
+        <p style="font-weight:600; color:#2d3561; margin:0.8rem 0 0.3rem">Functions:</p>
+        <p style="font-size:0.9rem; color:#3a3f5c">Very high data speed • Long distance communication • High bandwidth • Resistant to electromagnetic interference</p>
+      `
+    }
+  ]
+},
+{
+  id: 7,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Create Hybrid Network Using Bluetooth",
+      content: `
+        <ol class="steps-list">
+          <li>Turn on Bluetooth on both devices.</li>
+          <li>Open Bluetooth settings.</li>
+          <li>Search for nearby Bluetooth devices.</li>
+          <li>Select the device name from the list and click <strong>Pair</strong>.</li>
+          <li>Enter pairing code if required.</li>
+          <li>Devices will be connected.</li>
+          <li>Transfer a file to verify connection.</li>
+        </ol>
+        <div class="result-box">✔ Bluetooth network connection is successfully established.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Satellite Communication",
+      content: `
+        <p style="margin-bottom:0.7rem">A wireless communication system where signals are transmitted through artificial satellites orbiting the earth.</p>
+        <div class="component-card"><div class="name">Earth Station</div><div class="desc">Ground station that sends and receives signals from satellite.</div></div>
+        <div class="component-card"><div class="name">Satellite Transponder</div><div class="desc">Receives, amplifies, and retransmits signals inside the satellite.</div></div>
+        <div class="component-card"><div class="name">Uplink</div><div class="desc">Transmission of signals from earth station to satellite.</div></div>
+        <div class="component-card"><div class="name">Downlink</div><div class="desc">Transmission of signals from satellite to earth station.</div></div>
+        <p style="font-weight:600; color:#2d3561; margin:0.8rem 0 0.3rem">Applications:</p>
+        <p style="font-size:0.9rem; color:#3a3f5c">Television broadcasting • Weather forecasting • Navigation systems • Global communication networks</p>
+      `
+    }
+  ]
+},
+{
+  id: 8,
+  tasks: [
+    {
+      type: "Numerical / Practical",
+      title: "Cyclic Redundancy Check (CRC) — Dividend: 10111011, Divisor: 1001",
+      content: `
+        <ol class="steps-list">
+          <li>Write the data bits (dividend): <code>10111011</code></li>
+          <li>Write the divisor (generator polynomial): <code>1001</code></li>
+          <li>Append (divisor bits − 1) = 3 zeros to data → <code>10111011000</code></li>
+          <li>Perform binary division using XOR operation with divisor <code>1001</code>.</li>
+          <li>The remainder obtained is the CRC bits.</li>
+          <li>Append remainder to original data to form the transmitted frame.</li>
+          <li>At receiver, perform the same division — if remainder = 000, data is correct.</li>
+        </ol>
+        <div class="result-box">✔ CRC error detection is successfully performed.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Difference Between Peer-to-Peer and Client-Server Network",
+      content: `
+        <table>
+          <tr><th>Feature</th><th>Peer-to-Peer</th><th>Client-Server</th></tr>
+          <tr><td>Server</td><td>No dedicated server</td><td>Dedicated server present</td></tr>
+          <tr><td>Control</td><td>Each computer acts as both client and server</td><td>Server manages entire network</td></tr>
+          <tr><td>Cost</td><td>Low cost</td><td>Higher cost</td></tr>
+          <tr><td>Security</td><td>Less secure</td><td>Highly secure</td></tr>
+          <tr><td>Network Size</td><td>Suitable for small networks</td><td>Suitable for large networks</td></tr>
+          <tr><td>Maintenance</td><td>Easy</td><td>Requires administrator</td></tr>
+        </table>
+      `
+    }
+  ]
+},
+{
+  id: 9,
+  tasks: [
+    {
+      type: "Simulation Practical",
+      title: "Implement Wireless Network using Cisco Packet Tracer",
+      content: `
+        <ol class="steps-list">
+          <li>Open Cisco Packet Tracer.</li>
+          <li>Drag a Wireless Router into the workspace.</li>
+          <li>Drag two or more Laptop/PC devices.</li>
+          <li>Click the wireless router and configure the SSID name.</li>
+          <li>Turn on wireless option for laptops.</li>
+          <li>Connect laptops to the WiFi network.</li>
+          <li>Assign IP addresses to devices.</li>
+          <li>Use <code>ping</code> command to test connectivity between devices.</li>
+        </ol>
+        <div class="result-box">✔ Wireless network communication is successfully established.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "ARQ Techniques (Automatic Repeat Request)",
+      content: `
+        <p style="margin-bottom:0.7rem">ARQ is an error control technique used in data communication to ensure reliable data transmission.</p>
+        <div class="component-card"><div class="name">1. Stop-and-Wait ARQ</div><div class="desc">Sender sends one packet and waits for acknowledgment before sending the next. Simple but low efficiency for large networks.</div></div>
+        <div class="component-card"><div class="name">2. Go-Back-N ARQ</div><div class="desc">Sender can send multiple packets without waiting for ACK. On error, it retransmits from the erroneous packet onwards.</div></div>
+        <div class="component-card"><div class="name">3. Selective Repeat ARQ</div><div class="desc">Only the erroneous or lost frame is retransmitted. More efficient than Go-Back-N.</div></div>
+      `
+    }
+  ]
+},
+{
+  id: 10,
+  tasks: [
+    {
+      type: "Numerical",
+      title: "Construct Even Parity Hamming Code — Data bits: 1001101",
+      content: `
+        <ol class="steps-list">
+          <li>Data bits: <code>1001101</code></li>
+          <li>Parity bit positions: 1, 2, 4, 8</li>
+          <li>Place parity bits at positions 1, 2, 4, 8; fill remaining with data bits.</li>
+        </ol>
+        <table>
+          <tr><th>Position</th><th>11</th><th>10</th><th>9</th><th>8</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+          <tr><td>Bit</td><td>1</td><td>0</td><td>1</td><td>P8</td><td>1</td><td>0</td><td>0</td><td>P4</td><td>1</td><td>P2</td><td>P1</td></tr>
+        </table>
+        <p style="margin-top:0.7rem; font-size:0.9rem; color:#3a3f5c">Calculate P1, P2, P4, P8 using even parity rule (XOR of respective bit positions).</p>
+        <div class="result-box">✔ Final Hamming Code = 01110011001 — Generated successfully.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Functions of Physical Layer and Data Link Layer (OSI Model)",
+      content: `
+        <div class="component-card"><div class="name">Physical Layer (Layer 1)</div><div class="desc">Transmits raw bits over medium • Defines electrical signals and connectors • Controls data transmission rate • Establishes physical connection between devices.</div></div>
+        <div class="component-card"><div class="name">Data Link Layer (Layer 2)</div><div class="desc">Converts data into frames • Performs error detection • Controls data flow • Uses MAC addresses for communication.</div></div>
+      `
+    }
+  ]
+},
+{
+  id: 11,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Network Configuration Verification",
+      content: `
+        <ol class="steps-list">
+          <li>Open the networking software or lab setup.</li>
+          <li>Identify network devices connected in the system.</li>
+          <li>Observe the configuration of the network.</li>
+          <li>Verify connectivity between devices using network tools.</li>
+          <li>Record the observations.</li>
+        </ol>
+        <div class="result-box">✔ Network configuration and connectivity are successfully verified.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Difference Between TCP and UDP",
+      content: `
+        <table>
+          <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+          <tr><td>Full Form</td><td>Transmission Control Protocol</td><td>User Datagram Protocol</td></tr>
+          <tr><td>Connection</td><td>Connection-oriented</td><td>Connectionless</td></tr>
+          <tr><td>Reliability</td><td>Reliable</td><td>Unreliable</td></tr>
+          <tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+          <tr><td>Error Checking</td><td>Yes</td><td>Limited</td></tr>
+          <tr><td>Data Order</td><td>Maintains sequence</td><td>No sequence control</td></tr>
+          <tr><td>Applications</td><td>Email, Web browsing</td><td>Streaming, Gaming</td></tr>
+        </table>
+      `
+    }
+  ]
+},
+{
+  id: 12,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Configure Static IP Address — IP: 10.35.67.129",
+      content: `
+        <ol class="steps-list">
+          <li>Open Control Panel → Network and Sharing Center.</li>
+          <li>Click <strong>Change Adapter Settings</strong>.</li>
+          <li>Right-click Ethernet → Select <strong>Properties</strong>.</li>
+          <li>Select <strong>Internet Protocol Version 4 (TCP/IPv4)</strong> → Click Properties.</li>
+          <li>Select <strong>Use the following IP address</strong>.</li>
+          <li>Enter: IP Address → <code>10.35.67.129</code>, Subnet Mask → <code>255.0.0.0</code></li>
+          <li>Click OK to save settings.</li>
+        </ol>
+        <div class="result-box">✔ Static IP address 10.35.67.129 is successfully configured.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Difference Between Analog and Digital Signal",
+      content: `
+        <table>
+          <tr><th>Feature</th><th>Analog Signal</th><th>Digital Signal</th></tr>
+          <tr><td>Nature</td><td>Continuous signal</td><td>Discrete signal</td></tr>
+          <tr><td>Representation</td><td>Sine waves</td><td>Binary values (0 and 1)</td></tr>
+          <tr><td>Noise</td><td>More affected</td><td>Less affected</td></tr>
+          <tr><td>Accuracy</td><td>Lower accuracy</td><td>Higher accuracy</td></tr>
+          <tr><td>Example</td><td>Radio signals</td><td>Computer data</td></tr>
+        </table>
+      `
+    }
+  ]
+},
+{
+  id: 13,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Implement Classful IP Addressing",
+      content: `
+        <table>
+          <tr><th>Class</th><th>IP Range</th><th>First Octet</th><th>Subnet Mask</th><th>Hosts/Network</th></tr>
+          <tr><td>A</td><td>1.0.0.0 – 126.255.255.255</td><td>1–126</td><td>255.0.0.0</td><td>16,777,214</td></tr>
+          <tr><td>B</td><td>128.0.0.0 – 191.255.255.255</td><td>128–191</td><td>255.255.0.0</td><td>65,534</td></tr>
+          <tr><td>C</td><td>192.0.0.0 – 223.255.255.255</td><td>192–223</td><td>255.255.255.0</td><td>254</td></tr>
+          <tr><td>D</td><td>224.0.0.0 – 239.255.255.255</td><td>224–239</td><td>—</td><td>Multicast</td></tr>
+          <tr><td>E</td><td>240.0.0.0 – 255.255.255.255</td><td>240–255</td><td>—</td><td>Experimental</td></tr>
+        </table>
+        <div class="result-box">✔ Classful IP addressing is successfully implemented.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Difference Between FDM and TDM",
+      content: `
+        <table>
+          <tr><th>Feature</th><th>FDM</th><th>TDM</th></tr>
+          <tr><td>Full Form</td><td>Frequency Division Multiplexing</td><td>Time Division Multiplexing</td></tr>
+          <tr><td>Principle</td><td>Different frequencies assigned</td><td>Different time slots assigned</td></tr>
+          <tr><td>Transmission</td><td>Simultaneous signals</td><td>Sequential signals</td></tr>
+          <tr><td>Bandwidth</td><td>Multiple frequency bands</td><td>Single frequency shared</td></tr>
+          <tr><td>Applications</td><td>Radio broadcasting</td><td>Digital communication</td></tr>
+        </table>
+      `
+    }
+  ]
+},
+{
+  id: 14,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Execute TCP/IP Network Commands",
+      content: `
+        <ol class="steps-list">
+          <li>Press Windows + R, type <code>cmd</code> and open Command Prompt.</li>
+          <li>Execute the following commands:</li>
+        </ol>
+        <div class="code-box">
+          ipconfig &nbsp;&nbsp;→ Displays IP configuration<br>
+          ping &lt;IP&gt; &nbsp;→ Tests connectivity between devices<br>
+          tracert &nbsp;&nbsp;→ Displays route taken by packets
+        </div>
+        <div class="result-box">✔ TCP/IP commands are successfully executed.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Difference Between Peer-to-Peer and Client-Server Network",
+      content: `
+        <table>
+          <tr><th>Feature</th><th>Peer-to-Peer</th><th>Client-Server</th></tr>
+          <tr><td>Server</td><td>No dedicated server</td><td>Dedicated server</td></tr>
+          <tr><td>Control</td><td>Decentralized</td><td>Centralized</td></tr>
+          <tr><td>Cost</td><td>Low</td><td>High</td></tr>
+          <tr><td>Security</td><td>Less secure</td><td>More secure</td></tr>
+          <tr><td>Network Size</td><td>Small networks</td><td>Large networks</td></tr>
+        </table>
+      `
+    }
+  ]
+},
+{
+  id: 15,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Execute Network Commands",
+      content: `
+        <ol class="steps-list">
+          <li>Open Command Prompt.</li>
+          <li>Run the following commands:</li>
+        </ol>
+        <div class="code-box">
+          netstat &nbsp;&nbsp;→ Displays active connections<br>
+          pathping &nbsp;→ Shows route and packet loss<br>
+          route &nbsp;&nbsp;&nbsp;&nbsp;→ Displays routing table
+        </div>
+        <div class="result-box">✔ Network commands are successfully executed and verified.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Circuit Switching Technique",
+      content: `
+        <p style="margin-bottom:0.7rem">A communication method in which a <strong>dedicated path</strong> is established between sender and receiver before data transmission begins. Commonly used in telephone networks.</p>
+        <div class="component-card"><div class="name">Phase 1 – Connection Establishment</div><div class="desc">A dedicated circuit is established between source and destination. All intermediate routers and transmission lines are dedicatedly allocated.</div></div>
+        <div class="component-card"><div class="name">Phase 2 – Data Transfer</div><div class="desc">Once circuit established, data/voice is transferred. All packets follow the same path and arrive in order.</div></div>
+        <div class="component-card"><div class="name">Phase 3 – Circuit Release (Teardown)</div><div class="desc">When communication ends, connection is released and all dedicated resources are deallocated.</div></div>
+        <p style="margin-top:0.8rem; font-size:0.9rem"><strong>Advantages:</strong> Reliable, dedicated path | <strong>Disadvantages:</strong> Bandwidth wastage, delay in setup</p>
+      `
+    }
+  ]
+},
+{
+  id: 16,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Install Wireshark and Capture IP, TELNET, FTP Packets",
+      content: `
+        <ol class="steps-list">
+          <li>Connect the system to the internet or local network.</li>
+          <li>Download and install Wireshark from its official website.</li>
+          <li>Open Wireshark; select the active network interface (WiFi/Ethernet).</li>
+          <li>Click <strong>Start Capturing Packets</strong>.</li>
+          <li>Open browser or command prompt to generate traffic.</li>
+          <li>Use filter option to display specific packets: <code>ip</code>, <code>telnet</code>, <code>ftp</code>.</li>
+          <li>Select a packet and examine its details in the analysis window.</li>
+          <li>Stop the capture after observation.</li>
+        </ol>
+        <div class="result-box">✔ IP, TELNET, and FTP packets are successfully captured and analyzed.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Bluetooth Architecture",
+      content: `
+        <p style="margin-bottom:0.7rem">Bluetooth is a short-range wireless technology (2.4 GHz ISM band) for exchanging data between devices. Range up to 10 meters, speed up to 1–3 Mbps.</p>
+        <div class="component-card"><div class="name">Piconet</div><div class="desc">A small Bluetooth network with one master node and up to seven slave nodes.</div></div>
+        <div class="component-card"><div class="name">Master Device</div><div class="desc">Controls communication and manages data transmission in the piconet.</div></div>
+        <div class="component-card"><div class="name">Slave Device</div><div class="desc">Follows master instructions and communicates through the master.</div></div>
+        <div class="component-card"><div class="name">Scatternet</div><div class="desc">Multiple piconets interconnected — a slave in one piconet can act as master in another.</div></div>
+      `
+    }
+  ]
+},
+{
+  id: 17,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Capture TCP and UDP Packets using Wireshark",
+      content: `
+        <ol class="steps-list">
+          <li>Open Wireshark and select the active network interface.</li>
+          <li>Click <strong>Start Capturing</strong> to begin monitoring packets.</li>
+          <li>Open a web browser and access any website to generate traffic.</li>
+          <li>Apply filter <code>tcp</code> to display TCP packets; observe source/destination IP and port numbers.</li>
+          <li>Apply filter <code>udp</code> to capture UDP packets.</li>
+          <li>Click on a packet to view detailed information.</li>
+          <li>Stop the capture once observation is complete.</li>
+        </ol>
+        <div class="result-box">✔ TCP and UDP packets are successfully captured and analyzed.</div>
+      `
+    },
+    {
+      type: "Numerical",
+      title: "CRC Code Generation — Data: 110010101, Divisor: 10101",
+      content: `
+        <ol class="steps-list">
+          <li>Given data word: <code>110010101</code></li>
+          <li>Divisor length = 5, so append 4 zeros.</li>
+          <li>New data: <code>1100101010000</code></li>
+          <li>Perform binary XOR division with divisor <code>10101</code>.</li>
+          <li>The remainder obtained = CRC bits.</li>
+          <li>Append remainder to original data → transmitted frame.</li>
+        </ol>
+        <div class="result-box">✔ CRC = 1011 — CRC code successfully generated.</div>
+      `
+    }
+  ]
+},
+{
+  id: 18,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Transfer File using FTP Protocol",
+      content: `
+        <ol class="steps-list">
+          <li>Connect two systems to the same network.</li>
+          <li>Ensure FTP server is installed and running on one system.</li>
+          <li>Open Command Prompt on the client system.</li>
+          <li>Type <code>ftp</code> and press Enter.</li>
+          <li>Connect to the FTP server by entering the server IP address.</li>
+          <li>Enter username and password for authentication.</li>
+          <li>Use FTP commands to transfer files between systems.</li>
+          <li>Verify the file has been transferred successfully.</li>
+          <li>Close the FTP connection.</li>
+        </ol>
+        <div class="result-box">✔ File transfer using FTP protocol is successfully performed.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Components of Data Communication",
+      content: `
+        <div class="component-card"><div class="name">1. Message</div><div class="desc">Information being transmitted: text, audio, video, or images.</div></div>
+        <div class="component-card"><div class="name">2. Sender</div><div class="desc">Device that sends the data (computer, smartphone, server).</div></div>
+        <div class="component-card"><div class="name">3. Receiver</div><div class="desc">Device that receives the transmitted data.</div></div>
+        <div class="component-card"><div class="name">4. Transmission Medium</div><div class="desc">Physical path through which data travels: cables, optical fiber, wireless signals.</div></div>
+        <div class="component-card"><div class="name">5. Protocol</div><div class="desc">A set of rules that governs communication between devices (e.g., TCP/IP, HTTP).</div></div>
+      `
+    }
+  ]
+},
+{
+  id: 19,
+  tasks: [
+    {
+      type: "Practical",
+      title: "Create HTTP Server",
+      content: `
+        <ol class="steps-list">
+          <li>Install a web server software such as <strong>Apache HTTP Server</strong>.</li>
+          <li>Start the server service.</li>
+          <li>Create a simple HTML file and save it in the server's root directory.</li>
+          <li>Open a web browser and type <code>localhost</code> or the server IP address.</li>
+          <li>Browser sends HTTP request → Server processes it and sends webpage as response.</li>
+          <li>Verify that the webpage is displayed successfully.</li>
+        </ol>
+        <div class="result-box">✔ HTTP server is successfully created and accessed.</div>
+      `
+    },
+    {
+      type: "Numerical",
+      title: "Checksum Calculation — Frames: 10011001, 11100010, 00100100",
+      content: `
+        <ol class="steps-list">
+          <li>Add Frame 1 + Frame 2 using binary addition, handle carry.</li>
+          <li>Add the result with Frame 3.</li>
+          <li>Take the 1's complement of the final sum to get the Checksum.</li>
+        </ol>
+        <div class="result-box">✔ Checksum = 11011010 — Checksum value obtained for transmitted frames.</div>
+      `
+    }
+  ]
+},
+{
+  id: 20,
+  tasks: [
+    {
+      type: "Simulation Practical",
+      title: "Create Star Topology with Wired Media using Cisco Packet Tracer",
+      content: `
+        <ol class="steps-list">
+          <li>Open Cisco Packet Tracer software.</li>
+          <li>Drag a <strong>switch</strong> into the workspace.</li>
+          <li>Drag multiple <strong>PC devices</strong> into the workspace.</li>
+          <li>Select <strong>copper straight-through cable</strong>.</li>
+          <li>Connect each PC to the switch.</li>
+          <li>Assign IP addresses to each PC via desktop settings.</li>
+          <li>Open command prompt on a PC and use <code>ping</code> to test connectivity.</li>
+        </ol>
+        <div class="result-box">✔ Star topology network is successfully created and verified.</div>
+      `
+    },
+    {
+      type: "Theory",
+      title: "Star-Bus Hybrid Topology",
+      content: `
+        <p style="margin-bottom:0.7rem">A combination of <strong>star topology</strong> and <strong>bus topology</strong>. Several star networks are connected through a common bus line.</p>
+        <p style="font-weight:600; color:#2d3561; margin-bottom:0.4rem">Advantages:</p>
+        <p style="font-size:0.9rem; color:#3a3f5c; margin-bottom:0.7rem">Easy to expand • Failure of one node doesn't affect others • Better network management</p>
+        <p style="font-weight:600; color:#2d3561; margin-bottom:0.4rem">Disadvantages:</p>
+        <p style="font-size:0.9rem; color:#3a3f5c">Failure of central bus may affect entire network • Requires more cabling</p>
+      `
+    }
+  ]
+},
+{
+  id: 21,
+  tasks: [
+    {
+      type: "Simulation Practical",
+      title: "Create Tree Topology using Cisco Packet Tracer",
+      content: `
+        <ol class="steps-list">
+          <li>Open Cisco Packet Tracer software.</li>
+          <li>Drag one <strong>main switch</strong> into the workspace.</li>
+          <li>Drag two additional switches and connect them to the main switch.</li>
+          <li>Add multiple PCs and connect them to the secondary switches.</li>
+          <li>Assign IP addresses to all PCs.</li>
+          <li>Use <code>ping</code> command to check communication between PCs.</li>
+        </ol>
+        <div class="result-box">✔ Tree topology network is successfully implemented.</div>
+      `
+    },
+    {
+      type: "Numerical",
+      title: "Hamming Code Error Detection — Received: 1011011",
+      content: `
+        <ol class="steps-list">
+          <li>Received code word: <code>1011011</code></li>
+          <li>Identify parity bit positions: 1, 2, 4.</li>
+          <li>Check parity using even parity rule for each parity bit.</li>
+          <li>Calculate P1, P2, P4 — combine results to find error position (syndrome).</li>
+          <li>If syndrome ≠ 0, flip the bit at that position.</li>
+        </ol>
+        <div class="result-box">✔ Error position identified and corrected using Hamming code (error on 5th bit).</div>
+      `
+    }
+  ]
+}
+];
+
+function buildTOC() {
+  const toc = document.getElementById('tocGrid');
+  slips.forEach(s => {
+    const a = document.createElement('a');
+    a.className = 'toc-btn';
+    a.href = '#slip-' + s.id;
+    a.textContent = 'Slip ' + s.id;
+    toc.appendChild(a);
+  });
+}
+
+function buildSlips() {
+  const container = document.getElementById('mainContainer');
+  slips.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'slip-card';
+    card.id = 'slip-' + s.id;
+    card.dataset.slip = s.id;
+
+    let tasksHTML = '';
+    s.tasks.forEach((t, i) => {
+      tasksHTML += `
+        <div class="task-block">
+          <div class="task-title">Task ${i+1} &mdash; ${t.type}</div>
+          <h3>${t.title}</h3>
+          ${t.content}
+        </div>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="slip-header">
+        <h2>Slip ${s.id}</h2>
+        <span class="slip-badge">${s.tasks.length} Tasks</span>
+      </div>
+      ${tasksHTML}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function searchSlips() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.slip-card');
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+  });
+}
+
+buildTOC();
+buildSlips();
+</script>
+</body>
+</html>
